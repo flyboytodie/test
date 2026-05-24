@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 个人简历</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-links">
+                <a href="index.html">简历</a>
+                <a href="login.html" class="active">登录</a>
+                <a href="register.html">注册</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="login-container">
+        <div class="login-form">
+            <h1>欢迎回来</h1>
+            <p>登录您的账户以访问更多功能</p>
+            
+            <form id="loginForm" action="#" method="post">
+                <div class="form-group">
+                    <label class="form-label" for="email">邮箱地址</label>
+                    <div class="form-input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder="请输入邮箱地址" required>
+                    </div>
+                    <span class="form-error" id="emailError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="password">密码</label>
+                    <div class="form-input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="请输入密码" required>
+                    </div>
+                    <span class="form-error" id="passwordError"></span>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    登录
+                </button>
+                
+                <a href="forget.html" class="forgot-password">忘记密码？</a>
+            </form>
+            
+            <div class="divider">
+                <div class="divider-line"></div>
+                <span class="divider-text">或者</span>
+                <div class="divider-line"></div>
+            </div>
+            
+            <button class="btn btn-outline" style="width: 100%; margin-bottom: 12px;" onclick="event.preventDefault(); showFeatureNotAvailable('微信登录')">
+                <i class="fab fa-weixin" style="margin-right: 8px;"></i>
+                使用微信登录
+            </button>
+            
+            <button class="btn btn-outline" style="width: 100%;" onclick="event.preventDefault(); showFeatureNotAvailable('GitHub登录')">
+                <i class="fab fa-github" style="margin-right: 8px;"></i>
+                使用GitHub登录
+            </button>
+            
+            <div class="register-link">
+                <p>还没有账户？ <a href="register.html">立即注册</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            let isValid = true;
+            
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('passwordError').textContent = '';
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('emailError').textContent = '请输入有效的邮箱地址';
+                isValid = false;
+            }
+            
+            if (password.length < 6) {
+                document.getElementById('passwordError').textContent = '密码长度至少为6位';
+                isValid = false;
+            }
+            
+            if (isValid) {
+                alert('登录成功！欢迎回来，李泽飞');
+                window.location.href = 'index.html';
+            }
+        });
+
+        function showFeatureNotAvailable(feature) {
+            alert(feature + '功能尚未开发，敬请期待！');
+        }
+    </script>
+</body>
+</html>
